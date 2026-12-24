@@ -12,5 +12,5 @@ export default defineConfig({
     remarkPlugins:[remarkMath],
     rehypePlugins: [rehypeKatex],
   },
-  output: 'static',
+  output: 'static', compressHTML: true,
 });
