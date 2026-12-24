@@ -10,7 +10,7 @@ export async function getStaticPaths() {
       params: { category: 'engines' },
       props: { 
         title: 'Engines', 
-        desc: 'Engines we build for our games.', 
+        desc: 'Engines we build for our projects.', 
         projects: allProjects.filter(p => p.data.category === 'Engine').sort((a, b) => a.data.order - b.data.order) 
       }
     },
