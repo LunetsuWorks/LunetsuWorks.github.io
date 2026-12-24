@@ -52,7 +52,7 @@ const typeColors: Record<string, string> = {
         <div class="timeline">
           <div class="timeline-axis"></div>
           
-          {releases.map((release) => {
+          {releases.map((release, i) => {
             const badgeColor = typeColors[release.data.type] || 'var(--lunar-text-main)';
             
             return (
@@ -63,7 +63,7 @@ const typeColors: Record<string, string> = {
                   <header class="release-header">
                     <div class="r-meta">
                       <span class="r-version">{release.data.version}</span>
-                      <span class="r-type" style={`color: ${badgeColor}; border-color: ${badgeColor};`}>{release.data.type}</span>
+                      <span class="r-type" style={`color: ${badgeColor}; border-color: ${badgeColor};`}>{release.data.type}</span>{i === 0 && <span class="r-type" style="color: var(--lunar-bg); background: var(--lunar-accent-1); border-color: var(--lunar-accent-1);">Latest</span>}
                     </div>
                     <time class="r-date" datetime={release.data.date.toISOString()}>
                       {release.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
