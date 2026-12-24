@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+
+const counts = {
+  engines: allProjects.filter(p => p.data.category === 'Engine').length,
+  tools: allProjects.filter(p => p.data.category === 'Tool').length,
+  experiences: allProjects.filter(p => p.data.category === 'Experience').length,
+};
+---
+
+<BaseLayout title="Projects | Lunetsu Works">
+  <div class="projects-wrapper">
+    
+    <section class="projects-hero">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-content">
+        <h1 class="hero-title-short">
+          <span class="t-line">OUR</span>
+          <span class="t-line offset" style="--indent: 0.6em">PROJECTS</span>
+        </h1>
+        <p class="hero-subtitle">
+          What we are working on.
+        </p>
+      </div>
+    </section>
+
+    <section class="node-graph-section">
+      <div class="timeline-container">
+        
+        <div class="timeline-axis"></div>
+
+        {counts.engines > 0 && (
+        <div class="timeline-node left">
+          <div class="node-point"><div class="pulse"></div></div>
+          <a href="/projects/engines" class="category-card glass-card">
+            <div class="card-header">
+              <span class="count-badge">{counts.engines} {counts.engines === 1 ? 'Project' : 'Projects'}</span>
+            </div>
+            <h2>Engines</h2>
+            <p>Engines we build for our games.</p>
+            <span class="access-link">Access Category →</span>
+          </a>
+        </div>
+        )}
+
+        {counts.tools > 0 && (
+        <div class={`timeline-node ${counts.engines ? 'right' : 'left'}`}>
+          <div class="node-point"><div class="pulse"></div></div>
+          <a href="/projects/tools" class="category-card glass-card">
+            <div class="card-header">
+              <span class="count-badge">{counts.tools} {counts.tools === 1 ? 'Project' : 'Projects'}</span>
+            </div>
+            <h2>Tools</h2>
+            <p>Open source tools and packages.</p>
+            <span class="access-link">Access Category →</span>
+          </a>
+        </div>
+        )}
+
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .projects-wrapper { width: 100%; container-type: inline-size; overflow: hidden; }
+
+  .glass-card {
+    background: var(--lunar-surface);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--lunar-border);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+
+  .node-graph-section {
+    padding: 8rem var(--gutter);
+    position: relative;
+    background: radial-gradient(circle at center, color-mix(in srgb, var(--lunar-accent-1) 5%, transparent) 0%, transparent 70%);
+  }
+
+  .timeline-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+
+  .timeline-axis {
+    position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--lunar-accent-1) 1%, var(--lunar-accent-1) 99%, transparent);
+    transform: translateX(-50%);
+    box-shadow: 0 0 15px var(--lunar-accent-1);
+  }
+
+
+  .timeline-node {
+    position: relative;
+    width: 50%;
+  }
+  .timeline-node.left { padding-right: 4rem; text-align: right; }
+  .timeline-node.right { left: 50%; padding-left: 4rem; text-align: left; }
+
+
+  .node-point {
+    position: absolute; top: 50%; width: 20px; height: 20px;
+    background: var(--lunar-bg); border: 3px solid var(--lunar-accent-1); border-radius: 50%;
+    transform: translateY(-50%); z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timeline-node.left .node-point { right: -10px; }
+  .timeline-node.right .node-point { left: -10px; }
+
+
+
+  .timeline-node::before {
+    content: ''; position: absolute; top: 50%; width: 4rem; height: 2px;
+    background: var(--lunar-accent-1); z-index: 1; opacity: 0.5;
+  }
+  .timeline-node.left::before { right: 0; }
+  .timeline-node.right::before { left: 0; }
+
+
+  .category-card {
+    display: block; padding: 3rem; text-decoration: none; color: var(--lunar-text-main);
+    border-top: 4px solid transparent; position: relative; overflow: hidden;
+  }
+
+  .category-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, var(--lunar-border) 10px, var(--lunar-border) 11px);
+    opacity: 0.1; pointer-events: none;
+  }
+
+  .category-card:hover {
+    border-top-color: var(--lunar-accent-1);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+  [data-theme="dark"] .category-card:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+
+  .card-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;
+    font-family: inherit; font-size: var(--step--1);
+  }
+  .timeline-node.left .card-header { flex-direction: row-reverse; }
+
+  .count-badge { background: var(--lunar-text-main); color: var(--lunar-bg); padding: 0.2rem 0.8rem; border-radius: 20px; font-weight: 800; }
+
+  .category-card h2 { font-size: var(--step-3); margin-bottom: 1rem; }
+  .category-card p { color: var(--lunar-text-muted); font-size: var(--step-0); margin-bottom: 2rem; }
+
+  .access-link { font-family: inherit; font-weight: 800; color: var(--lunar-accent-1); }
+  .category-card:hover .access-link { color: var(--lunar-text-main); }
+
+
+  @container (max-width: 55em) {
+    .timeline-axis { left: 0; transform: none; }
+    .timeline-node { width: 100%; padding-left: 3rem !important; padding-right: 0 !important; text-align: left !important; }
+    .timeline-node.right { left: 0; }
+    .timeline-node.left .node-point, .timeline-node.right .node-point { left: -10px; right: auto; }
+    .timeline-node.left::before, .timeline-node.right::before { left: 0; right: auto; width: 3rem; }
+    .timeline-node.left .card-header { flex-direction: row; }
+  
+  }
+
+  @media (max-width: 600px) {
+    .hero-title-short { margin-left: 0; font-size: clamp(3rem, 15vw, 4rem); }
+    .hero-title-short .offset { padding-left: 0; }
+  
+  }
+  @media (max-width: 600px) {
+    .hero-subtitle { margin-left: 0; padding-left: 0; border-left: none; }
+    .category-card { padding: 1.5rem; }
+  
+  }
+  @container (max-width: 55em) {
+    .timeline-axis, .node-point, .timeline-node::before { display: none; }
+    .timeline-node { padding-left: 0 !important; }
+    .node-graph-section { padding-top: 3rem; padding-bottom: 3rem; }
+    .timeline-container { gap: 1.5rem; }
+  
+  }
+</style>

@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allNews = await getCollection('news');
+const latestNews = allNews
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+
+const allProjects = await getCollection('projects');
+const topProject = allProjects
+  .sort((a, b) => a.data.order - b.data.order)[0];
+const categories = { Engine: 'engines', Tool: 'tools', Experience: 'experiences' };
+---
+
+<BaseLayout title="Home | Lunetsu Works">
+  <div class="home-wrapper">
+    
+    <section class="home-hero">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-content">
+        <h1 class="hero-title-short">
+          <span class="t-line">LUNETSU</span>
+          <span class="t-line offset" style="--indent: 1.31em">WORKS</span>
+        </h1>
+
+        {topProject && (
+          <article class="featured glass-card">
+            <span class="status-badge" style={`background: ${topProject.data.statusColor || 'var(--lunar-text-main)'}`}>
+              {topProject.data.status}
+            </span>
+            <h2 class="project-title">{topProject.data.title}</h2>
+            <p class="project-desc">{topProject.data.description}</p>
+            <div class="showcase-footer">
+              <a href={`/projects/${categories[topProject.data.category]}/${topProject.id}`} class="btn-primary">Learn more</a>
+              <a href="/projects" class="all-projects">All projects →</a>
+            </div>
+          </article>
+        )}
+      </div>
+    </section>
+
+    {latestNews.length > 0 && (
+    <section class="latest-news-section">
+      <div class="container-border no-bottom-border">
+        <div class="section-header">
+          <h2>Recent News & Articles</h2>
+        </div>
+
+        <div class="news-grid">
+          {latestNews.map(post => (
+            <article class="news-card glass-card">
+              <div class="news-meta">
+                <time datetime={post.data.date.toISOString()}>
+                  {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                </time>
+{post.data.tags && post.data.tags.length > 0 && (
+  <span class="tag" style={`color: ${post.data.tags[0].color || 'var(--lunar-text-main)'}; background-color: ${post.data.tags[0].bgColor || 'var(--lunar-border)'};`}>
+    {post.data.tags[0].label}
+  </span>
+)}
+              </div>
+              
+              <h3>
+                <a href={`/news/${post.id}`} class="card-link">{post.data.title}</a>
+              </h3>
+              <p>{post.data.summary}</p>
+              
+              <span class="read-more" aria-hidden="true">Read article →</span>
+            </article>
+          ))}
+        </div>
+        
+        <div class="view-all-wrapper">
+          <a href="/news" class="btn-outline">View more</a>
+        </div>
+      </div>
+    </section>
+    )}
+
+  </div>
+</BaseLayout>
+
+<style>
+
+  .home-wrapper { width: 100%; overflow: hidden; }
+  .glass-card:hover { border-color: var(--lunar-accent-1); }
+
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .section-header h2 {
+    margin: 0;
+    font-size: var(--step-2);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+    gap: 2rem;
+  }
+
+  .news-card {
+    position: relative;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .news-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-family: inherit;
+    font-size: var(--step--1);
+    margin-bottom: 1.5rem;
+    color: var(--lunar-text-muted);
+  }
+
+  .tag { 
+    background: var(--lunar-border);
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    color: var(--lunar-text-main);
+  }
+
+  .news-card h3 {
+    font-size: var(--step-1);
+    margin: 0 0 1rem;
+  }
+
+
+  .card-link {
+    color: var(--lunar-text-main);
+    text-decoration: none;
+  }
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .news-card p {
+    color: var(--lunar-text-muted);
+    font-size: var(--step-0);
+    margin: 0 0 1.5rem;
+    flex-grow: 1;
+  }
+
+  .read-more {
+    font-weight: 600;
+    font-size: var(--step--1);
+    color: var(--lunar-accent-1);
+    transition: color 0.2s ease;
+  }
+  .news-card:hover .read-more { color: var(--lunar-text-main); }
+
+  .view-all-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border: 1px solid var(--lunar-border);
+    color: var(--lunar-text-main);
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover {
+    border-color: var(--lunar-accent-1);
+    background: var(--lunar-surface);
+  }
+
+
+  @media (max-width: 900px) {
+    .container-border {
+      padding: 4rem var(--gutter);
+      border-left: none;
+      border-right: none;
+    }
+    .news-card { padding: 1.5rem; }
+  
+  
+  }
+
+  .home-hero { min-height: 0; padding: 9rem var(--gutter) 5rem; }
+  .hero-content { display: flex; flex-wrap: wrap; gap: 4rem; align-items: center; }
+  .hero-content .hero-title-short { flex: 1 1 auto; margin: 0; }
+  .featured { flex: 1 1 22rem; min-width: 0; max-width: 27.5rem; padding: 2rem; }
+  .status-badge { display: inline-block; padding: 0.25rem 0.75rem; margin-bottom: 1.25rem; color: #fff; font-size: var(--step--1); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+  .project-title { margin: 0 0 1rem; font-size: 1.8rem; }
+  .project-desc { margin: 0 0 1.5rem; color: var(--lunar-text-muted); }
+  .showcase-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+  .all-projects { font-weight: 600; font-size: var(--step-0); text-decoration: none; }
+
+  @media (max-width: 900px) {
+    .home-hero { padding: 7.5rem var(--gutter) 2.5rem; }
+    .hero-content { gap: 2rem; }
+    .hero-content .hero-title-short, .featured { flex-basis: 100%; max-width: none; }
+    .featured { padding: 1.5rem; }
+  }
+  @media (max-width: 900px) {
+    .hero-content .hero-title-short .offset { padding-left: 0; }
+  }
+  @media (max-width: 600px) {
+    .hero-content .hero-title-short { font-size: min(4rem, 15vw); }
+  }
+</style>

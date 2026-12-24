@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const contacts = [
+  { label: 'Email', value: 'contact@<wbr>lunetsuworks.com', note: 'Questions and business', href: 'mailto:contact@lunetsuworks.com' },
+  { label: 'Discord', value: 'Join the server', note: 'Chat and community', href: 'https://discord.gg/D8bAGQCSep' },
+  { label: 'GitHub', value: 'LunetsuWorks', note: 'Bugs and code', href: 'https://github.com/LunetsuWorks' },
+];
+---
+<BaseLayout title="Contact Us | Lunetsu Works">
+  <section class="about-hero">
+    <div class="hero-content">
+      <h1 class="hero-title-short">
+        <span class="t-line">CONTACT</span>
+        <span class="t-line offset" style="--indent: 1.5em">US</span>
+      </h1>
+      <p class="hero-subtitle">Questions about our projects? Get in touch.</p>
+    </div>
+  </section>
+
+  <div class="contact-list">
+    {contacts.map(({ label, value, note, href }) => (
+      <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        <span class="label">{label} · {note}</span>
+        <span class="value" set:html={value} />
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .about-hero { padding: 7rem var(--gutter) 1rem; border-bottom: none; }
+  .hero-title-short { margin-bottom: 1.25rem; }
+  .hero-subtitle { margin-bottom: 0; }
+  .contact-list { width: calc(100% - 2 * var(--gutter)); max-width: 36rem; margin: 1rem auto 3rem; }
+  a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: center; padding: 1.25rem 0; color: var(--lunar-text-main); text-decoration: none; }
+  a + a { border-top: 1px solid var(--lunar-border); }
+  a:hover .value, a:focus-visible .value { color: var(--lunar-accent-1); }
+  .label { grid-column: 1; color: var(--lunar-text-muted); font-size: min(var(--step--1), 4.5vw); }
+  .value { grid-column: 1 / -1; font-size: min(var(--step-0), 6vw); font-weight: 600; overflow-wrap: anywhere; }
+  .arrow { grid-column: 2; grid-row: 1; color: var(--lunar-accent-1); font-size: min(var(--step-1), 6vw); }
+
+  @media (max-width: 600px) {
+    .hero-title-short { margin-left: 0; font-size: clamp(3rem, 15vw, 4rem); }
+    .hero-title-short .offset { padding-left: 0; }
+  }
+  @media (max-width: 768px) {
+    .hero-subtitle { margin-left: 0; padding: 0; border-left: none; }
+  }
+</style>

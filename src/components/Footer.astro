@@ -1,0 +1,81 @@
+---
+---
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-info">
+      <h3>Lunetsu Works</h3>
+      <p>Games, engines and tools</p>
+    </div>
+    
+    <div class="footer-links">
+      <a href="https://github.com/LunetsuWorks" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.gg/D8bAGQCSep" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://lunetsuworks.itch.io/" target="_blank" rel="noopener noreferrer">Itch.io</a>
+      <a href="https://www.youtube.com/@LunetsuWorks" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://ko-fi.com/lunetsuworks" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; {new Date().getFullYear()} Lunetsu Works. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--lunar-border);
+    padding: 4rem var(--gutter) 2rem;
+    margin-top: 0;
+    position: relative;
+    z-index: 10;
+    background: var(--lunar-surface);
+    backdrop-filter: blur(10px);
+  }
+
+  .footer-container {
+    max-width: calc(var(--max-w) - 2 * var(--gutter) - 2px);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .footer-info h3 {
+    font-size: var(--step-1);
+    margin: 0 0 0.5rem;
+  }
+
+  .footer-info p {
+    margin: 0;
+    color: var(--lunar-text-muted);
+    font-size: var(--step--1);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: var(--lunar-text-main);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--step--1);
+    transition: color 0.2s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--lunar-accent-1);
+  }
+
+  .footer-bottom {
+    max-width: calc(var(--max-w) - 2 * var(--gutter) - 2px);
+    margin: 3rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--lunar-border);
+    text-align: center;
+    color: var(--lunar-text-muted);
+    font-size: var(--step--1);
+  }
+</style>

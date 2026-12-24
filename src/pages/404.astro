@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found | Lunetsu Works">
+  <div class="page-container">
+    <h1 class="page-title">Page not found</h1>
+    <p>The link may be broken, or the page was moved.</p>
+    <a href="/" class="btn-primary">Back to home</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-container { min-height: 70vh; }
+  p { color: var(--lunar-text-muted); margin-bottom: 2rem; }
+</style>

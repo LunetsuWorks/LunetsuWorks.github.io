@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allNews = await getCollection('news');
+const sortedNews = allNews.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const featuredPost = sortedNews[0];
+const restPosts = sortedNews.slice(1);
+---
+
+<BaseLayout title="News & Articles | Lunetsu Works">
+  <div class="news-wrapper">
+    
+    <section class="news-hero">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-content">
+        
+        <h1 class="hero-title-short">
+          <span class="t-line">NEWS</span>
+          <span class="t-line offset" style="--indent: 0.86em">& ARTICLES</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+          Updates from Lunetsu Works.
+        </p>
+      </div>
+
+    </section>
+
+    {sortedNews.length === 0 && (
+      <section class="container-border no-bottom-border">
+        <p>No news yet.</p>
+      </section>
+    )}
+
+    {featuredPost && (
+      <section class="featured-post-section container-border no-bottom-border">
+        <a href={`/news/${featuredPost.id}`} class="featured-card glass-card">
+          <div class="featured-content">
+            <div class="meta">
+              <span class="latest-badge">LATEST</span>
+              <time datetime={featuredPost.data.date.toISOString()}>
+                {featuredPost.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+            </div>
+            
+            <h2>{featuredPost.data.title}</h2>
+            <p>{featuredPost.data.summary}</p>
+            
+            <div class="tags-row">
+              {featuredPost.data.tags && featuredPost.data.tags.map((tag: any) => (
+                 <span class="dynamic-tag" 
+                       style={`--tag-color: ${tag.color || 'var(--lunar-text-main)'}; --tag-bg: ${tag.bgColor || 'var(--lunar-border)'};`}>
+                   {tag.label}
+                 </span>
+              ))}
+            </div>
+            
+            <span class="read-more" aria-hidden="true">Read article →</span>
+          </div>
+          
+          <div class="featured-visual">
+            <div class="tech-pattern"></div>
+          </div>
+        </a>
+      </section>
+    )}
+
+    {restPosts.length > 0 && (
+      <section class="rest-posts-section container-border">
+        <div class="section-header">
+          <h2>Archive</h2>
+        </div>
+
+        <div class="news-grid">
+          {restPosts.map(post => (
+            <a href={`/news/${post.id}`} class="news-card glass-card">
+              <div class="meta">
+                <time datetime={post.data.date.toISOString()}>
+                  {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+                </time>
+              </div>
+              
+              <h3>{post.data.title}</h3>
+              <p class="card-summary">{post.data.summary}</p>
+              
+              <div class="tags-row">
+                {post.data.tags && post.data.tags.map((tag: any) => (
+                   <span class="dynamic-tag" 
+                         style={`--tag-color: ${tag.color || 'var(--lunar-text-main)'}; --tag-bg: ${tag.bgColor || 'var(--lunar-border)'};`}>
+                     {tag.label}
+                   </span>
+                ))}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+  </div>
+</BaseLayout>
+
+<style>
+
+  .news-wrapper { width: 100%; overflow: hidden; }
+  .glass-card:hover { border-color: var(--lunar-accent-1); }
+
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .section-header h2 {
+    margin: 0;
+    font-size: var(--step-2);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+
+  .featured-card {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    text-decoration: none;
+    color: var(--lunar-text-main);
+    overflow: hidden;
+  }
+
+  .featured-content {
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .meta {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-family: inherit;
+    font-size: var(--step--1);
+    color: var(--lunar-text-muted);
+  }
+
+  .latest-badge {
+    background: var(--lunar-text-main);
+    color: var(--lunar-bg);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+
+  .featured-content h2 { font-size: var(--step-4); margin-bottom: 1rem; }
+  .featured-content p { font-size: var(--step-1); color: var(--lunar-text-muted); margin-bottom: 2rem; }
+
+  .featured-visual {
+    border-left: 1px dashed var(--lunar-border);
+    background: var(--lunar-bg);
+    position: relative;
+    min-height: 300px;
+  }
+
+  .tech-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, var(--lunar-border) 10px, var(--lunar-border) 11px);
+    opacity: 0.3;
+  }
+
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 2rem;
+  }
+
+  .news-card {
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem;
+    text-decoration: none;
+    color: var(--lunar-text-main);
+    height: 100%;
+  }
+
+  .news-card h3 { font-size: var(--step-2); margin-bottom: 1rem; }
+  .card-summary { color: var(--lunar-text-muted); font-size: var(--step-0); margin-bottom: 2rem; flex-grow: 1; }
+
+
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .dynamic-tag {
+    font-family: inherit;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-weight: 700;
+    color: var(--tag-color);
+    background-color: var(--tag-bg);
+    border: 1px solid color-mix(in srgb, var(--tag-color) 30%, transparent);
+    transition: transform 0.2s ease;
+  }
+
+  .news-card:hover .dynamic-tag, .featured-card:hover .dynamic-tag {
+    transform: translateY(-2px);
+  }
+
+  .read-more {
+    margin-top: 2rem;
+    font-family: inherit;
+    font-weight: 800;
+    color: var(--lunar-accent-1);
+    transition: color 0.2s ease;
+  }
+  .featured-card:hover .read-more { color: var(--lunar-text-main); }
+
+
+  @media (max-width: 900px) {
+    .hero-subtitle {
+      padding-left: 0;
+      margin-left: 0;
+      border-left: none;
+      padding-top: 1.5rem;
+    }
+    .hero-title-short .offset { padding-left: 0; }
+    .container-border {
+      padding: 4rem var(--gutter);
+      border-left: none;
+      border-right: none;
+    }
+    .featured-card { grid-template-columns: 1fr; }
+    .featured-visual { display: none; }
+    .featured-content { padding: 2rem; }
+  
+  }
+
+  @media (max-width: 600px) {
+    .hero-title-short { margin-left: 0; font-size: clamp(3rem, 15vw, 4rem); }
+    .hero-title-short .offset { padding-left: 0; }
+  
+  }
+  @media (max-width: 600px) {
+    .news-card { padding: 1.5rem; }
+    .featured-content { padding: 1.5rem; }
+  
+  }
+</style>

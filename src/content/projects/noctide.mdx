@@ -1,0 +1,60 @@
+---
+title: "Noctide"
+category: "Tool"
+status: "In Development"
+statusColor: "#B45309"
+description: "A TypeScript animation library for the web, with no runtime dependencies."
+order: 2
+tags:
+  - label: "TypeScript"
+    color: "#FFFFFF"
+    bgColor: "#2563EB"
+version: "0.10.1"
+license: "MIT"
+releaseDate: "December 23, 2026"
+npmLink: "https://www.npmjs.com/package/noctide"
+docsLink: "/projects/tools/noctide/docs"
+repoLink: "https://github.com/LunetsuWorks/noctide"
+---
+
+Noctide is in early development (0.x). The API may change between versions.
+
+## Install
+
+```bash
+npm install noctide
+```
+
+## Usage
+
+```ts
+import { Noctide } from 'noctide';
+
+const noctide = new Noctide();
+const card =
+  document.querySelector<HTMLElement>('.card')!;
+
+const run = noctide.play({
+  actor: card,
+  from: { opacity: 0, y: 24 },
+  to: { opacity: 1, y: 0 },
+  duration: 400,
+});
+
+await run.finished;
+```
+
+## Features
+
+- Animations as plain objects, with `seq`, `par` and `wait`
+- Springs
+- Pause, seek, reverse and skip
+- Scroll and layout (FLIP) animations
+- Drag
+- Typewriter and presets
+- Save and restore
+- Follows reduced motion settings
+
+## Browser support
+
+Chrome and Edge 104+, Firefox 72+, Safari 14.1+. The typewriter needs Firefox 125+. So far it has only been tested manually in Chromium.

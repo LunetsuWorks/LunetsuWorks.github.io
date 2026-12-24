@@ -1,0 +1,159 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+import A11yControls from '../components/A11yControls.astro';
+import Footer from '../components/Footer.astro';
+
+const { title = "Lunetsu Works" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-font="100" data-motion="allow">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+<script is:inline>try{const d=document.documentElement,g=k=>localStorage.getItem(k);d.dataset.theme=g('lw-theme')||'dark';d.dataset.font=g('lw-font')||'100';d.dataset.motion=g('lw-motion')||(matchMedia('(prefers-reduced-motion: reduce)').matches?'reduce':'allow')}catch{}</script>
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="description" content="We like making things: games, interactive worlds, tools and whatever comes next." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Lunetsu Works" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content="We like making things: games, interactive worlds, tools and whatever comes next." />
+<meta property="og:image" content="https://lunetsuworks.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="me" href="https://mastodon.social/@lunetsuworks" />
+</head>
+<body>
+
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <Navigation />
+
+  <header role="banner" class="site-header">
+    <div class="header-container">
+      <div class="brand">
+        <a href="/" class="logo-text" aria-label="Lunetsu Works, home">Lunetsu Works</a>
+      </div>
+
+      <div class="header-right">
+        <div class="header-a11y"><A11yControls /></div>
+
+        <button id="menu-toggle" class="menu-btn" aria-expanded="false" aria-controls="site-navigation" aria-label="Toggle Menu">
+          <span class="menu-lines" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" role="main">
+    <slot />
+  </main>
+
+  <Footer />
+
+  <script src="../scripts/a11y-manager.js"></script>
+  <script src="../scripts/menu.js"></script>
+  <script src="../scripts/smooth-scroll.js"></script>
+
+</body>
+</html>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 0.75rem var(--gutter);
+    z-index: var(--nav-z);
+    background: color-mix(in srgb, var(--lunar-bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--lunar-border);
+  }
+
+  .header-container {
+    max-width: calc(var(--max-w) - 2 * var(--gutter) - 2px);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  :global(body:has(#menu-toggle[aria-expanded="true"])) .site-header {
+    background: transparent;
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .logo-text {
+    font-size: var(--step-1);
+    font-weight: 800;
+    color: var(--lunar-text-main);
+    text-decoration: none;
+    letter-spacing: -0.05em;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .menu-btn {
+    background: var(--lunar-text-main);
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  .menu-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .menu-lines, .menu-lines::before, .menu-lines::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: var(--lunar-bg);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    position: absolute;
+  }
+
+  .menu-lines::before { content: ''; transform: translateY(-6px); }
+  .menu-lines::after { content: ''; transform: translateY(6px); }
+
+  .menu-btn[aria-expanded="true"] .menu-lines { background-color: transparent; }
+  .menu-btn[aria-expanded="true"] .menu-lines::before { transform: rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-lines::after { transform: rotate(-45deg); }
+
+
+
+
+
+
+  main {
+    position: relative;
+    z-index: 1;
+  }
+  
+  @media (max-width: 600px) {
+    .header-a11y { display: none; }
+  }
+</style>
