@@ -117,3 +117,6 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
 }
 
 :is(.article-body, .project-content, .archive-content) .prose :not(pre) > code { color: var(--lunar-text-main); }
+
+:root .featured-content .tags-row:not(:has(span)) { display: none; }
+:root .featured-content .read-more { margin-top: 0; }
