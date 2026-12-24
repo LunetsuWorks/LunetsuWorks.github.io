@@ -92,7 +92,7 @@ const { category, id } = Astro.params;
 
         <div class="glass-panel download-box">
           <h3>Downloads</h3>
-          <p class="download-warn">Old versions don’t get fixes.</p>
+          {isOld && <p class="download-warn">Old versions don’t get fixes.</p>}
           
           <div class="action-links">
             {release.data.downloadLink ? (
