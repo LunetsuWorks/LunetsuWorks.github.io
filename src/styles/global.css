@@ -115,3 +115,5 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
   :root body .project-layout { grid-template-columns: minmax(0, 1fr); }
   :root body .project-sidebar { position: static; order: -1; }
 }
+
+:is(.article-body, .project-content, .archive-content) .prose :not(pre) > code { color: var(--lunar-text-main); }
