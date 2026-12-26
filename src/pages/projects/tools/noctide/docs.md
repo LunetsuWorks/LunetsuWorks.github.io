@@ -1,7 +1,7 @@
 ---
 layout: ../../../../layouts/DocsLayout.astro
 title: Noctide Docs
-version: 0.10.2
+version: 0.11.0
 back: /projects/tools/noctide
 backLabel: Noctide
 ---
@@ -167,6 +167,34 @@ Works with mouse, touch and pen.
 - `bounds`: Keeps the element inside another one.
 - `snap`: Springs back on release. `true` or a spring config.
 - `onStart, onMove, onEnd`: Receive the position and the speed in px per second.
+
+## Reach and aim
+
+`reach` brings the tip of a two-part limb to a point. `aim` turns a single part, and `chain` takes any number of segments.
+
+```ts
+import { reach, pivot, pose } from 'noctide';
+
+const arm = { root: { x: 0, y: 0 }, joint: { x: -40, y: 60 }, tip: { x: -30, y: 130 } };
+pivot(shoulder, arm.root);
+pivot(elbow, arm.joint);
+const turn = reach(arm, { x: 50, y: 80 });
+noctide.play(pose([shoulder, elbow], [turn.root, turn.joint], { duration: 300 }));
+```
+
+The elbow element is inside the shoulder element. For two sibling elements use `flat`. `reach` and `chain` accept angle limits.
+
+## Rope
+
+`rope` computes the points of a rope that falls and swings. You draw them, and you call `step` on every frame.
+
+```ts
+import { rope } from 'noctide';
+
+const cable = rope(points, { pin: [0, points.length - 1] });
+cable.step(16);
+draw(cable.points);
+```
 
 ## Effects
 
