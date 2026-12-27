@@ -15,7 +15,7 @@ const sections = headings.filter((h) => h.depth === 2);
 
     <div class="docs-grid">
       <details class="docs-menu">
-        <summary>Contents</summary>
+        <summary>Contents <span class="docs-current"></span></summary>
         <nav aria-label="Contents">
           {sections.map((h) => (
             <>
@@ -56,6 +56,7 @@ const sections = headings.filter((h) => h.depth === 2);
     document.documentElement.style.setProperty('--docs-top', `${header.offsetHeight}px`);
   }).observe(header);
 
+  const label = menu.querySelector('.docs-current')!;
   const mark = () => {
     // A heading counts as reached where a jump to it lands
     const line = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) + 2;
@@ -66,9 +67,17 @@ const sections = headings.filter((h) => h.depth === 2);
       if (a.hash === `#${current?.id}`) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     }
+    label.textContent = `· ${current?.textContent ?? ''}`;
   };
   addEventListener('scroll', mark, { passive: true });
   mark();
+
+  // A long list opens with the current section in view
+  menu.addEventListener('toggle', () => {
+    const active = menu.querySelector('a[aria-current]');
+    if (!menu.open || !active) return;
+    menu.scrollTop += active.getBoundingClientRect().top - menu.getBoundingClientRect().top - menu.clientHeight / 2;
+  });
 
   let section = '';
   const names: Record<string, string> = { bash: 'Terminal', ts: 'TypeScript' };
@@ -120,12 +129,14 @@ const sections = headings.filter((h) => h.depth === 2);
   .docs-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .docs-grid { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 3rem; align-items: start; }
   .docs-menu { position: sticky; top: calc(var(--docs-top, 5rem) + 1rem); max-height: calc(100vh - var(--docs-top, 5rem) - 2rem); overflow-y: auto; }
-  .docs-menu summary { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 800; cursor: pointer; }
+  .docs-menu summary { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5rem; min-height: 44px; font-weight: 800; cursor: pointer; }
+  .docs-current { color: var(--lunar-text-muted); font-weight: 400; }
   .docs-menu summary::before { content: '≡'; content: '≡' / ''; }
-  .docs-menu nav { display: flex; flex-direction: column; border-left: 2px solid var(--lunar-border); padding-left: 1rem; }
-  .docs-menu a { text-decoration: none; padding: 0.3rem 0; }
-  .docs-menu a[aria-current] { color: var(--lunar-text-main); font-weight: 800; }
-  .docs-group { font-size: var(--step--1); margin: 0.8rem 0 0.2rem; }
+  .docs-menu nav { display: flex; flex-direction: column; }
+  .docs-menu a { text-decoration: none; padding: 0.4rem 0 0.4rem 0.9rem; border-left: 2px solid var(--lunar-border); color: var(--lunar-text-muted); }
+  .docs-menu a:hover { color: var(--lunar-text-main); }
+  .docs-menu a[aria-current] { color: var(--lunar-accent-1); border-left-color: var(--lunar-accent-1); font-weight: 800; }
+  .docs-group { font-size: var(--step-0); margin: 1.1rem 0 0.35rem; }
   .docs-group:first-child { margin-top: 0; }
   .docs-body { font-size: var(--step-0); line-height: 1.7; }
   .docs-body h2 { font-size: var(--step-2); margin: 2.5rem 0 1rem; padding-top: 2rem; border-top: 1px solid var(--lunar-border); scroll-margin-top: calc(var(--docs-top, 5rem) + 1rem); }
@@ -145,6 +156,9 @@ const sections = headings.filter((h) => h.depth === 2);
   .docs-body .code-box pre code { color: inherit; }
   /* The default comment color is too faint on this background */
   .docs-body pre span[style*='#6A737D' i] { color: #9da7b3 !important; }
+  @media (min-width: 901px) {
+    .docs-current { display: none; }
+  }
   @media (max-width: 900px) {
     .docs-grid { display: block; }
     .docs-menu { top: var(--docs-top, 5rem); z-index: 10; max-height: 60vh; margin-bottom: 2rem; padding: 0 1rem; background: var(--lunar-bg); border: 1px solid var(--lunar-border); border-radius: 8px; }
