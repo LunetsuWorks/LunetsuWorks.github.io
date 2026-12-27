@@ -4,6 +4,13 @@ title: Noctide Docs
 version: 0.12.0
 back: /projects/tools/noctide
 backLabel: Noctide
+groups:
+  "Install": "Start"
+  "Animation options": "Animations"
+  "Scroll": "On the page"
+  "Effects": "Extend"
+  "Typewriter": "Modules"
+  "Reduced motion and browsers": "More"
 ---
 
 ## Install
@@ -97,19 +104,6 @@ noctide.actor('card', document.querySelector('.card')!);
 noctide.play({ seq: [{ cue: 'pop', with: { actor: 'card' } }, { wait: 500 }] });
 ```
 
-## Properties
-
-- Transforms: `x`, `y` (px), `rotate` (degrees), `scale`, `scaleX`, `scaleY`
-- Filters: `blur` (px), `brightness`, `contrast`, `saturate`, `grayscale`, `sepia`
-- `opacity`
-- CSS variables (numbers only)
-- Other CSS lengths and colors, such as `width: '50%'` or `backgroundColor: '#0a84ff'`, including `lab()` and `oklch()`
-- Strings with numbers inside, such as `clip-path` and `box-shadow`: both values need the same shape
-
-A value can be relative to where it starts: `'+=50'`, `'-=10'` or `'*=2'`.
-
-Don’t mix units on the same property. Movement uses the CSS `translate`, `rotate` and `scale` properties, so your own `transform` stays as it is.
-
 ## Groups and callbacks
 
 ```ts
@@ -131,6 +125,19 @@ To run code on every frame, paused together with the animations:
 ```ts
 const stop = noctide.onFrame((dt) => cable.step(dt)); // a rope, see Modules
 ```
+
+## Properties
+
+- Transforms: `x`, `y` (px), `rotate` (degrees), `scale`, `scaleX`, `scaleY`
+- Filters: `blur` (px), `brightness`, `contrast`, `saturate`, `grayscale`, `sepia`
+- `opacity`
+- CSS variables (numbers only)
+- Other CSS lengths and colors, such as `width: '50%'` or `backgroundColor: '#0a84ff'`, including `lab()` and `oklch()`
+- Strings with numbers inside, such as `clip-path` and `box-shadow`: both values need the same shape
+
+A value can be relative to where it starts: `'+=50'`, `'-=10'` or `'*=2'`.
+
+Don’t mix units on the same property. Movement uses the CSS `translate`, `rotate` and `scale` properties, so your own `transform` stays as it is.
 
 ## Easing and springs
 
@@ -215,24 +222,6 @@ Works with mouse, touch and pen.
 - `snap`: Springs back on release. `true` or a spring config.
 - `onStart, onMove, onEnd`: Receive the position and the speed in px per second.
 
-## Effects
-
-An effect adds `x`, `y`, `rotate` or `scale` on top of an element, without changing its values. It gets the time in ms and returns the offset.
-
-```ts
-noctide.defineFx('float', (ms) => ({ y: Math.sin(ms / 500) * 6 }));
-
-// fades out over its duration
-noctide.defineFx('shake', (ms, { duration = 400 }) => ({
-  x: Math.sin(ms / 12) * 14 * Math.max(0, 1 - ms / duration),
-}));
-
-noctide.play({ fx: 'float', actor: card }); // until { stopFx: 'float', actor: card }
-noctide.play({ fx: 'shake', actor: button, duration: 400 });
-```
-
-Without `duration`, an effect runs until `stopFx`. An effect should depend only on time and its parameters.
-
 ## Text and stagger
 
 ```ts
@@ -256,6 +245,24 @@ noctide.play({ actor: 'shape', to: { d: 'M0 0L20 40', fill: '#0a84ff' } });
 
 Call `title.revert()` before splitting the same element again.
 
+## Effects
+
+An effect adds `x`, `y`, `rotate` or `scale` on top of an element, without changing its values. It gets the time in ms and returns the offset.
+
+```ts
+noctide.defineFx('float', (ms) => ({ y: Math.sin(ms / 500) * 6 }));
+
+// fades out over its duration
+noctide.defineFx('shake', (ms, { duration = 400 }) => ({
+  x: Math.sin(ms / 12) * 14 * Math.max(0, 1 - ms / duration),
+}));
+
+noctide.play({ fx: 'float', actor: card }); // until { stopFx: 'float', actor: card }
+noctide.play({ fx: 'shake', actor: button, duration: 400 });
+```
+
+Without `duration`, an effect runs until `stopFx`. An effect should depend only on time and its parameters.
+
 ## Commands
 
 Run your own code from a sequence.
@@ -278,6 +285,18 @@ noctide.actor('hero', heroElement);
 const save = noctide.snapshot(); // plain object
 noctide.restore(save);           // register the actors first
 ```
+
+## Instance options
+
+```ts
+const noctide = new Noctide({
+  reducedMotion: false,
+  autoStart: false, // call noctide.update(ms) from your own loop
+  onError: (error, source) => report(error, source),
+});
+```
+
+Call `noctide.destroy()` when you no longer need the instance.
 
 ## Typewriter
 
@@ -331,18 +350,6 @@ const cable = rope(points, { pin: [0, points.length - 1] });
 cable.step(16);
 draw(cable.points);
 ```
-
-## Instance options
-
-```ts
-const noctide = new Noctide({
-  reducedMotion: false,
-  autoStart: false, // call noctide.update(ms) from your own loop
-  onError: (error, source) => report(error, source),
-});
-```
-
-Call `noctide.destroy()` when you no longer need the instance.
 
 ## Reduced motion and browsers
 
