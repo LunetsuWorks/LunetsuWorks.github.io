@@ -79,6 +79,10 @@ const sections = headings.filter((h) => h.depth === 2);
     menu.scrollTop += active.getBoundingClientRect().top - menu.getBoundingClientRect().top - menu.clientHeight / 2;
   });
 
+  document.addEventListener('click', (e) => {
+    if (!wide.matches && !menu.contains(e.target as Node)) menu.open = false;
+  });
+
   let section = '';
   const names: Record<string, string> = { bash: 'Terminal', ts: 'TypeScript' };
   for (const el of document.querySelectorAll<HTMLElement>('.docs-body h2, .docs-body pre')) {
@@ -124,7 +128,9 @@ const sections = headings.filter((h) => h.depth === 2);
 <style is:global>
   .docs { max-width: var(--max-w); margin: 0 auto; padding: 6.5rem var(--gutter) 4rem; }
   .docs .back-link { font-weight: 800; text-decoration: none; display: inline-block; margin-bottom: 2rem; }
-  .docs-header { margin-bottom: 2rem; }
+  :root body .docs .docs-header { padding: 0; margin-bottom: 2.5rem; }
+  :root body .docs .docs-header .page-title { margin: 0 0 0.75rem; }
+  .docs .docs-header .back-link { margin-bottom: 1.25rem; }
   .docs :focus-visible { outline: 2px solid var(--lunar-accent-1); outline-offset: 2px; }
   .docs-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .docs-grid { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 3rem; align-items: start; }
@@ -133,6 +139,10 @@ const sections = headings.filter((h) => h.depth === 2);
   .docs-current { color: var(--lunar-text-muted); font-weight: 400; }
   .docs-menu summary::before { content: '≡'; content: '≡' / ''; }
   .docs-menu nav { display: flex; flex-direction: column; }
+  .docs-menu summary { position: sticky; top: 0; background: var(--lunar-bg); }
+  .docs-menu { overscroll-behavior: contain; }
+  .docs-menu summary::after { content: '▾'; content: '▾' / ''; margin-left: auto; }
+  .docs-menu[open] summary::after { content: '▴'; content: '▴' / ''; }
   .docs-menu a { text-decoration: none; padding: 0.4rem 0 0.4rem 0.9rem; border-left: 2px solid var(--lunar-border); color: var(--lunar-text-muted); }
   .docs-menu a:hover { color: var(--lunar-text-main); }
   .docs-menu a[aria-current] { color: var(--lunar-accent-1); border-left-color: var(--lunar-accent-1); font-weight: 800; }
@@ -157,7 +167,7 @@ const sections = headings.filter((h) => h.depth === 2);
   /* The default comment color is too faint on this background */
   .docs-body pre span[style*='#6A737D' i] { color: #9da7b3 !important; }
   @media (min-width: 901px) {
-    .docs-current { display: none; }
+    .docs-current, .docs-menu summary::after { display: none; }
   }
   @media (max-width: 900px) {
     .docs-grid { display: block; }
