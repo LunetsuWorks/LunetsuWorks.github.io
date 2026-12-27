@@ -40,14 +40,14 @@ const sections = headings.filter((h) => h.depth === 2);
   const headings = [...document.querySelectorAll<HTMLElement>('.docs-body h2')];
   const wide = matchMedia('(min-width: 901px)');
   const sync = () => (menu.open = wide.matches);
+  summary.addEventListener('click', (e) => {
+    if (wide.matches) e.preventDefault();
+  });
   wide.addEventListener('change', sync);
   sync();
-  menu.addEventListener('click', (e) => {
-    if (!wide.matches && (e.target as Element).closest('a')) menu.open = false;
-  });
   menu.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || wide.matches) return;
-    menu.open = false;
+    sync();
     summary.focus();
   });
 
@@ -79,9 +79,20 @@ const sections = headings.filter((h) => h.depth === 2);
     menu.scrollTop += active.getBoundingClientRect().top - menu.getBoundingClientRect().top - menu.clientHeight / 2;
   });
 
-  document.addEventListener('click', (e) => {
-    if (!wide.matches && !menu.contains(e.target as Node)) menu.open = false;
-  });
+  // Shown only while scrolling back up, so it stays out of the way of reading
+  const up = document.createElement('button');
+  up.type = 'button';
+  up.className = 'to-top';
+  up.textContent = '↑';
+  up.setAttribute('aria-label', 'Back to top');
+  up.hidden = true;
+  up.addEventListener('click', () => scrollTo({ top: 0, behavior: 'instant' }));
+  document.body.append(up);
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    if (scrollY !== lastY) up.hidden = scrollY > lastY || scrollY < innerHeight * 2;
+    lastY = scrollY;
+  }, { passive: true });
 
   let section = '';
   const names: Record<string, string> = { bash: 'Terminal', ts: 'TypeScript' };
@@ -145,7 +156,7 @@ const sections = headings.filter((h) => h.depth === 2);
   .docs-menu[open] summary::after { content: '▴'; content: '▴' / ''; }
   .docs-menu a { text-decoration: none; padding: 0.4rem 0 0.4rem 0.9rem; border-left: 2px solid var(--lunar-border); color: var(--lunar-text-muted); }
   .docs-menu a:hover { color: var(--lunar-text-main); }
-  .docs-menu a[aria-current] { color: var(--lunar-accent-1); border-left-color: var(--lunar-accent-1); font-weight: 800; }
+  .docs-menu summary { margin-bottom: 0; }
   .docs-group { font-size: var(--step-0); margin: 1.1rem 0 0.35rem; }
   .docs-group:first-child { margin-top: 0; }
   .docs-body { font-size: var(--step-0); line-height: 1.7; }
@@ -175,4 +186,18 @@ const sections = headings.filter((h) => h.depth === 2);
     .docs-menu nav { margin-bottom: 0.75rem; }
     .docs-body h2 { scroll-margin-top: calc(var(--docs-top, 5rem) + 4rem); }
   }
+  /* The list is part of the page: nothing stays pinned over the text */
+  @media (max-width: 900px) {
+    .docs-menu, .docs-menu summary { position: static; }
+    .docs-menu { max-height: none; overflow: visible; }
+    .docs-current, .docs-menu summary::before { display: none; }
+    .docs-menu summary { font-size: 1.25rem; margin: 0 -1rem; padding: 0 1rem; border-radius: 7px; }
+    .docs-menu[open] summary { margin-bottom: 0.75rem; border-bottom: 1px solid var(--lunar-border); border-radius: 7px 7px 0 0; }
+    .docs-menu a { padding-top: 0.2rem; padding-bottom: 0.2rem; }
+    .docs-group { margin: 0.75rem 0 0.25rem; }
+    .docs-menu a:hover, .docs-menu a[aria-current] { color: var(--lunar-text-muted); border-left-color: var(--lunar-border); font-weight: 400; }
+    .docs-body h2 { scroll-margin-top: calc(var(--docs-top, 5rem) + 1rem); }
+  }
+  .to-top { position: fixed; right: var(--gutter); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 999; width: 48px; height: 48px; font-size: 1.25rem; color: var(--lunar-text-main); background: #0f1626; border: 1px solid var(--lunar-border); border-radius: 50%; cursor: pointer; }
+  .to-top[hidden] { display: none; }
 </style>
