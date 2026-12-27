@@ -145,14 +145,14 @@ const sections = headings.filter((h) => h.depth === 2);
   .docs-body h2 a:hover { text-decoration: underline; }
   .docs-body p, .docs-body li { color: var(--lunar-text-muted); }
   .docs-body ul { list-style: none; padding: 0; }
-  .docs-body li { padding: 0.35rem 0; border-bottom: 1px solid var(--lunar-border); }
+  .docs-body li { padding: 0.4rem 0; }
   .docs-body code { color: var(--lunar-text-main); }
   .docs-body :not(pre) > code { background: rgba(143, 176, 255, 0.12); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
-  .code-box { border: 1px solid var(--lunar-border); border-radius: 8px; overflow: hidden; background: #24292e; margin: 1rem 0; }
+  .code-box { border: 1px solid var(--lunar-border); border-radius: 8px; overflow: hidden; background: #0f1626; margin: 1rem 0; }
   .code-bar { display: flex; justify-content: space-between; align-items: center; padding-left: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: #b4bed0; font-size: var(--step--1); }
   .code-bar button { min-width: 44px; min-height: 44px; padding: 0 1rem; background: none; border: 0; color: inherit; cursor: pointer; }
   .code-bar button:focus-visible { outline-offset: -2px; }
-  .docs-body .code-box pre { margin: 0; padding: 0.75rem 1rem 1rem; font-size: var(--step--1); line-height: 1.6; }
+  .docs-body .code-box pre { background: #0f1626 !important; margin: 0; padding: 0.75rem 1rem 1rem; font-size: var(--step--1); line-height: 1.6; }
   .docs-body .code-box pre code { color: inherit; }
   /* The default comment color is too faint on this background */
   .docs-body pre span[style*='#6A737D' i] { color: #9da7b3 !important; }
