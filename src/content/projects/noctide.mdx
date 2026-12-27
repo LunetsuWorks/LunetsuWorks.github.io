@@ -9,7 +9,7 @@ tags:
   - label: "TypeScript"
     color: "#FFFFFF"
     bgColor: "#2563EB"
-version: "0.11.0"
+version: "0.12.0"
 license: "MIT"
 releaseDate: "December 23, 2026"
 npmLink: "https://www.npmjs.com/package/noctide"
@@ -47,15 +47,18 @@ await run.finished;
 ## Features
 
 - Animations as plain objects, with `seq`, `par` and `wait`
+- Reusable scenes, also from JSON
 - Springs
 - Pause, seek, reverse and skip
 - Scroll and layout (FLIP) animations
 - Drag
-- Inverse kinematics and ropes
-- Typewriter and presets
+- Text splitting and stagger
+- Binding for plain objects and SVG attributes
+- Custom effects and commands
 - Save and restore
 - Follows reduced motion settings
+- Optional modules: typewriter, inverse kinematics and ropes
 
 ## Browser support
 
-Chrome and Edge 104+, Firefox 72+, Safari 14.1+. The typewriter needs Firefox 125+. So far it has only been tested manually in Chromium.
+Chrome and Edge 104+, Firefox 72+, Safari 14.1+. Before Firefox 125, `typewrite` and `splitText` may split some emoji. So far it has only been tested manually in Chromium.
