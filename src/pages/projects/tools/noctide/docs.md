@@ -428,6 +428,8 @@ cable.step(16);
 draw(cable.points);
 ```
 
+With one element per link, `segments(cable.points)` from `noctide/rope` gives each one its `x`, `y`, `angle` and `length`. `x` and `y` are the middle of the link, so place each element with its centre at the container’s top-left corner (negative margins of half its size) and keep the default `transform-origin`.
+
 ## Path
 
 `motionPath` returns a cue that moves an element along an SVG path. `rotate: true` makes it face the way it goes.
