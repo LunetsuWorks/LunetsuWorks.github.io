@@ -1,7 +1,7 @@
 ---
 layout: ../../../../layouts/DocsLayout.astro
 title: Noctide Docs
-version: 0.17.2
+version: 0.17.3
 back: /projects/tools/noctide
 backLabel: Noctide
 groups:
