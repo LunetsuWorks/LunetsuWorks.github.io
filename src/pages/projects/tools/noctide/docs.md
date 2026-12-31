@@ -199,7 +199,7 @@ noctide.play({ actor: camera, to: { zoom: 2 } });
 noctide.play({ actor: circle, to: { 'attr:r': 40 } });
 ```
 
-Call `removeActor(camera)` when you discard an object.
+Call `removeActor(camera)` when you discard an object. An element has one actor name, so call `removeActor()` before giving it another.
 
 ## Easing and springs
 
@@ -258,7 +258,7 @@ noctide.onScroll(article, {
 });
 ```
 
-`onView` accepts `threshold`, `rootMargin`, `root` and `leave`. With `leave: 'reverse'` it plays back when the element leaves, and again when it returns. `'reset'` jumps to the start instead, and calls run again. `onScroll` accepts `root`, `axis` (`'x'` for horizontal) and `range`: `cover` (default, from entering to fully leaving) or `contain` (while fully visible).
+`onView` accepts `threshold`, `rootMargin`, `root` and `leave`. With `leave: 'reverse'` it plays back when the element leaves, and again when it returns. `'reset'` jumps to the start instead, and calls run again. Leaving before the end then settles `run.finished` as `'skipped'`. `onScroll` accepts `root`, `axis` (`'x'` for horizontal) and `range`: `cover` (default, from entering to fully leaving) or `contain` (while fully visible).
 
 With `native: true`, `onScroll` also hands the motion to the browser (`ViewTimeline`), where it can, so it stays smooth while the page is busy. It is ignored with `start`, `end`, `smooth` or `root`.
 
@@ -283,7 +283,7 @@ noctide.flip(list.children, () => item.remove(), { enter: true, leave: true });
 
 While an element is scaled, its child elements and rounded corners are kept from stretching. Text placed directly in the element still stretches, so wrap it in a tag. `correct: false` turns this off.
 
-The change passed to `flip` can be asynchronous. `flip` then returns a promise of the animation, so update the DOM right before your promise resolves. In React, use `flushSync`. While it waits, the correction that keeps children from stretching is off.
+The change passed to `flip` can be asynchronous. `flip` then returns a promise of the animation, so update the DOM right before your promise resolves. In React, use `flushSync`.
 
 ```ts
 await noctide.flip(
@@ -505,7 +505,7 @@ const turn = reach(arm, { x: 50, y: 80 });
 noctide.play(pose([shoulder, elbow], [turn.root, turn.joint], { duration: 300 }));
 ```
 
-The elbow element is inside the shoulder element. For two sibling elements use `flat`. `reach` and `chain` accept angle limits.
+The elbow element is inside the shoulder element. For two sibling elements use `flat(limb, turn)`, and pass the pose they are in as a fourth argument, `flat(limb, next, 16, previous)`, to move from there. `reach` and `chain` accept angle limits.
 
 ## Rope
 
