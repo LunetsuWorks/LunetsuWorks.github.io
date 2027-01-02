@@ -1,7 +1,7 @@
 ---
 layout: ../../../../layouts/DocsLayout.astro
 title: Noctide Docs
-version: 0.17.3
+version: 0.18.0
 back: /projects/tools/noctide
 backLabel: Noctide
 groups:
@@ -51,7 +51,9 @@ Without `from`, the animation starts at the current CSS value. Don’t use CSS `
 - `ease`: Easing name, cubic-bezier array, `{ steps: 8 }` or your own function from 0 to 1. Default `outCubic`.
 - `times`, `eases`: With keyframes, when each one is reached and the curve of each stretch.
 - `repeat`: Extra times to play. A whole number, or `Infinity` (`-1` in JSON).
+- `repeatDelay`: Pause between one time and the next, in ms.
 - `yoyo`: Every second repeat plays backwards.
+- Give only `from` to play from those values to the current ones.
 - `spring`: `true` or a spring config. Replaces `duration` and `ease`. No keyframes.
 
 A newer animation takes over only the properties it shares with an older one.
@@ -199,11 +201,15 @@ noctide.play({ actor: camera, to: { zoom: 2 } });
 noctide.play({ actor: circle, to: { 'attr:r': 40 } });
 ```
 
+A step with no `duration` can also set text, such as `{ visibility: 'hidden' }` or `{ transformOrigin: 'center top' }`. It is not undone by `reverse()`.
+
+`noctide.clear(element)` removes what Noctide wrote and gives back the styles it had. Use it before changing the style yourself.
+
 Call `removeActor(camera)` when you discard an object. An element has one actor name, so call `removeActor()` before giving it another.
 
 ## Easing and springs
 
-Names: `linear`, then `in`, `out` and `inOut` versions of `Quad`, `Cubic`, `Quart`, `Sine`, `Expo` and `Back` (for example `inOutSine`), and `outElastic` and `outBounce`.
+Names: `linear`, then `in`, `out` and `inOut` versions of `Quad`, `Cubic`, `Quart`, `Quint`, `Circ`, `Sine`, `Expo` and `Back` (for example `inOutSine`), and `outElastic` and `outBounce`.
 
 ```ts
 { actor: card, to: { x: 200 }, duration: 500, ease: [0.2, 0.8, 0.2, 1] }
